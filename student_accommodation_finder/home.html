@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find student-friendly accommodation with Havenly.">
+    <title>Find student accommodation | Havenly</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html"><span class="brand-mark">H</span> Havenly</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="properties.html">Find a room</a>
+                <a href="manage-properties.html">My properties</a>
+                <a href="#how-it-works">How it works</a>
+            </nav>
+            <div class="nav-actions">
+                <a class="button button-outline" href="login.html">Log in</a>
+                <a class="button button-primary" href="signup.html">Create account</a>
+                <button id="logOutBtn">Log Out</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="band"></div>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <span class="eyebrow">A better place to study and live</span>
+                        <h1>Find a space that feels like <span style="color:var(--green)">home.</span></h1>
+                        <p class="hero-copy">Discover comfortable, student-friendly rooms and apartments close to your
+                            campus.
+                            Compare options and find a place that fits your lifestyle.</p>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:25px">
+                            <a class="button button-primary" href="properties.html">Explore properties <span
+                                    aria-hidden="true">→</span></a>
+                            <a class="button button-outline" href="#how-it-works">How it works</a>
+                        </div>
+                    </div>
+                    <div class="hero-art">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+                            alt="Bright, furnished modern student apartment">
+                        <div class="hero-note"><strong>Room to grow.</strong><span>Spaces made for student life.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <div><span class="eyebrow">Handpicked for students</span>
+                        <h2>Popular places to stay</h2>
+                        <p class="muted">Explore a few spaces students are checking out.</p>
+                    </div><a class="button button-outline" href="properties.html">View all properties →</a>
+                </div>
+                <div class="property-grid" id="properties">
+                </div>
+            </div>
+        </section>
+        <section class="section" id="how-it-works" style="background:white">
+            <div class="container">
+                <div class="section-heading">
+                    <div><span class="eyebrow">Simple from start to finish</span>
+                        <h2>Finding your next place</h2>
+                    </div>
+                </div>
+                <div class="property-grid">
+                    <div><span class="brand-mark">1</span>
+                        <h3 style="margin-top:15px">Search</h3>
+                        <p class="muted">Choose your campus, preferred location and budget.</p>
+                    </div>
+                    <div><span class="brand-mark">2</span>
+                        <h3 style="margin-top:15px">Compare</h3>
+                        <p class="muted">Review photos, amenities and property details.</p>
+                    </div>
+                    <div><span class="brand-mark">3</span>
+                        <h3 style="margin-top:15px">Connect</h3>
+                        <p class="muted">Reach out to the property manager to arrange a viewing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>© 2026 Havenly. Find a place to feel at home.</span>
+            <span>Built for students · Abuja, Nigeria</span>
+        </div>
+    </footer>
+</body>
+<script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+        apiKey: "AIzaSyAPoJyWVbYzKD6X-l6tvd68IxCswVQdZg8",
+        authDomain: "studentaccomodations.firebaseapp.com",
+        projectId: "studentaccomodations",
+        storageBucket: "studentaccomodations.firebasestorage.app",
+        messagingSenderId: "934406424416",
+        appId: "1:934406424416:web:6d60c21abea140d4f34005",
+        measurementId: "G-SXB2SH5ZG0"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+
+    console.log(app);
+
+    const db = getFirestore();
+
+    const colRef = collection(db, "popular properties");
+
+    const auth = getAuth();
+
+    const proRef = collection(db, "users");
+
+    const popularProperties = [];
+
+    const users = [];
+
+    async function getPopularProperties() {
+
+        try {
+            const querySnapShot = await getDocs(colRef);
+
+            querySnapShot.forEach((doc) => {
+                const data = { id: doc.id, ...doc.data() };
+
+                popularProperties.push(data);
+            });
+
+            displayPopProperties();
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    function displayPopProperties() {
+        let display = document.getElementById("properties");
+
+        popularProperties.forEach((props) => {
+            display.innerHTML += `
+            <div>
+                <a href="popproperty-details.html?id=${props.id}">
+                    <img src="${props.images}" alt="">
+                    <h1>${props.title}</h1>
+                    <h4>${props.type}</h4>
+                    <P>From ${props.rent}/yr</p>
+                    <p>${props.area}, ${props.city}</p>
+                </a>
+            </div>
+        `
+        })
+
+    }
+
+    getPopularProperties();
+
+    const logOutBtn = document.getElementById("logOutBtn");
+
+    logOutBtn.addEventListener("click", async () => {
+
+        try {
+
+            await signOut(auth);
+            alert("You have been logged out successfully");
+            window.location.href = "./index.html";
+
+        } catch (error) {
+            console.error(error.message);
+        }
+    })
+
+    async function getUserName() {
+
+        try {
+
+            const docSnapShot = await getDocs(proRef);
+
+            docSnapShot.forEach((doc) => {
+                const data = { id: doc.id, ...doc.data() };
+
+                users.push(data);
+            });
+
+            displayUserName();
+        } catch (error) {
+            console.log(error);
+
+        }
+    }
+
+    function displayUserName() {
+        let nameBand = document.getElementById('band');
+
+        users.forEach((params) => {
+
+            nameBand.innerHTML += `
+      <div>
+        <h1>Welcome, ${params.firstname}</h1>
+      </div>
+      
+      `
+        })
+    }
+
+    getUserName();
+
+</script>
+
+</html>

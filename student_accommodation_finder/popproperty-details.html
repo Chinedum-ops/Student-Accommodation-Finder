@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View student accommodation details on Havenly.">
+    <title>Popular property details | Havenly</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="property-detail-page">
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html"><span class="brand-mark">H</span> Havenly</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="properties.html">Find a room</a>
+                <a href="manage-properties.html">My properties</a>
+            </nav>
+            <div class="nav-actions">
+                <a class="button button-outline" href="login.html">Log in</a>
+                <a class="button button-primary" href="signup.html">Create account</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container property-detail-main">
+        <section class="page-intro"><a href="properties.html" class="muted">← Back to properties</a></section>
+        <div class="details-layout">
+            <div id="content"></div>
+        </div>
+        <div class="property-rent-cta-wrap">
+            <a class="button button-primary property-rent-button" href="login.html">Rent</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>© 2026 Havenly. Find a place to feel at home.</span>
+            <span>Built for students · Abuja, Nigeria</span>
+        </div>
+    </footer>
+</body>
+<script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js"
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+        apiKey: "AIzaSyAPoJyWVbYzKD6X-l6tvd68IxCswVQdZg8",
+        authDomain: "studentaccomodations.firebaseapp.com",
+        projectId: "studentaccomodations",
+        storageBucket: "studentaccomodations.firebasestorage.app",
+        messagingSenderId: "934406424416",
+        appId: "1:934406424416:web:6d60c21abea140d4f34005",
+        measurementId: "G-SXB2SH5ZG0"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+
+    const db = getFirestore();
+
+    console.log(db);
+
+    const urlParams = new URLSearchParams(window.location.search.substring(1));
+
+    const propertyId = urlParams.get("id")
+
+    let docRef;
+
+    if (!propertyId) {
+        alert("No property ID found")
+    } else {
+        docRef = doc(db, "popular properties", propertyId);
+    };
+    
+    async function getPropertyDetails() {
+        if(!docRef){
+            alert('No docref found');
+            return
+        }
+
+        try {
+            
+            const docSnapShot = await getDoc(docRef);
+
+            if(docSnapShot.exists()){
+                const data = docSnapShot.data();
+
+                const property = {id: docSnapShot.id, ...data}
+
+                console.log(property);
+                
+                displayPropertyDetails(property);
+            }
+        } catch (error) {
+            console.log(error);
+            
+        }
+    };
+
+    function displayPropertyDetails(params) {
+        
+        let display = document.getElementById("content");
+
+        display.innerHTML += `
+        
+        <div id="display">
+            <img src="${params.images}" alt="">
+            <h1>${params.title}</h1>
+            <P>${params.type}</p>
+            <P>${params.address}</P>
+            <p>${params.area}, ${params.city}, Nigeria</p>
+            <P>From ${params.rent}/yr</p>
+            <div id="about">
+                <h2>About this property</h2>
+                <p>${params.description}</p>
+                <p>${params.amenities}</p>
+                <P>Bedrooms: ${params.bedrooms}</P>
+                <p>Bathrooms: ${params.bathrooms}</p>
+                <p>${params.furnished ? '<strong>Furnished</strong><span>Move-in ready</span>' : '<strong>Unfurnished</strong><span>Bring your own furniture</span>'}</p>
+            </div>
+            <div id="landlorddeets">
+                <h4>Landlord</h4>
+                    <P>${params.landlordname}</p>
+                    <p>Identity Verified</p>
+                    <p>Excellent Landlord</p>
+            </div>
+        </div>
+        
+        `
+    };
+
+    getPropertyDetails();    
+</script>
+
+</html>
