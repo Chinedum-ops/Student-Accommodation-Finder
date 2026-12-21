@@ -67,7 +67,6 @@
   const app = initializeApp(firebaseConfig);
 
   const db = getFirestore();
-  console.log(db);
 
   const urlParams = new URLSearchParams(window.location.search.substring(1));
 
@@ -96,8 +95,6 @@
         const data = docSnapshot.data();
 
         const property = { id: docSnapshot.id, ...data }
-
-        console.log(property);
 
         displayPropertyDetails(property);
       }

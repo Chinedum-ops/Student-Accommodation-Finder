@@ -120,8 +120,6 @@
     // Initialize Firebase
     const app = initializeApp(firebaseConfig);
 
-    console.log(app);
-
     const db = getFirestore();
 
     const colRef = collection(db, "popular properties");
@@ -212,11 +210,11 @@
         users.forEach((params) => {
 
             nameBand.innerHTML += `
-      <div>
-        <h1>Welcome, ${params.firstname}</h1>
-      </div>
-      
-      `
+        <div>
+            <h1>Welcome, ${params.firstname}</h1>
+        </div>
+    
+    `
         })
     }
 

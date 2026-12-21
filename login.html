@@ -83,7 +83,7 @@
       window.location.href = "./home.html";
 
     }catch (error) {
-      console.error(error.message);
+      console.log(error.message);
 
     if(error.message === "Firebase: Error (auth/invalid-credential).") {
       alert("Invalid login Details")

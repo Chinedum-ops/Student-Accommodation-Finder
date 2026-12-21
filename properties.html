@@ -90,14 +90,9 @@
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
 
-  console.log(app);
-
   const db = getFirestore();
 
-  console.log(db);
-
   const colRef = collection(db, "properties");
-  console.log(colRef);
 
   const properties = [];
 
@@ -108,11 +103,7 @@
       querySnapShot.forEach((doc) => {
         const data = { id: doc.id, ...doc.data() };
 
-        console.log(data);
-
         properties.push(data);
-
-        console.log(properties);
       });
 
       applyFilters();
@@ -202,34 +193,3 @@
 </script>
 
 </html>
-
-
-
-
-
-
-
-
-
-<!-- function displayAllProperties() {
-    let display = document.getElementById('display');
-
-    properties.forEach((props) => {
-      display.innerHTML += `
-      <div style= "border: 1px solid black; width: 350px; padding: 1rem; margin: 1rem">
-        <a href="./property-details.html?id=${props.id}">
-          <img src="${props.images}" alt="" style= "width: 500px;">
-          <h1>${props.title}</h1>
-          <p>Type: ${props.type}</p>
-          <p>From ${props.rent}/yr</p>
-          <p>Area: ${props.area}</p>
-          <p>City: ${props.city}</p>
-        </a>
-      </div>
-      
-      
-      
-      
-      `;
-    });
-  } -->

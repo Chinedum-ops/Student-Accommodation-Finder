@@ -65,8 +65,6 @@
 
     const db = getFirestore();
 
-    console.log(db);
-
     const urlParams = new URLSearchParams(window.location.search.substring(1));
 
     const propertyId = urlParams.get("id")
@@ -92,9 +90,7 @@
             if(docSnapShot.exists()){
                 const data = docSnapShot.data();
 
-                const property = {id: docSnapShot.id, ...data}
-
-                console.log(property);
+                const property = {id: docSnapShot.id, ...data};
                 
                 displayPropertyDetails(property);
             }
